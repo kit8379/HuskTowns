@@ -21,6 +21,7 @@ package net.william278.husktowns;
 
 import lombok.NoArgsConstructor;
 import net.kyori.adventure.audience.Audience;
+import net.william278.husktowns.user.ConsoleUser;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 
@@ -34,6 +35,12 @@ public class PaperHuskTowns extends BukkitHuskTowns {
     public Audience getAudience(@NotNull UUID user) {
         final Player player = getServer().getPlayer(user);
         return player == null || !player.isOnline() ? Audience.empty() : player;
+    }
+
+    @Override
+    @NotNull
+    public ConsoleUser getConsole() {
+        return ConsoleUser.wrap(getServer().getConsoleSender());
     }
 
 }
