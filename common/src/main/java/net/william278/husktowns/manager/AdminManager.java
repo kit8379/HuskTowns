@@ -19,7 +19,6 @@
 
 package net.william278.husktowns.manager;
 
-import de.themoep.minedown.adventure.MineDown;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.HoverEvent;
 import net.kyori.adventure.text.format.TextColor;
@@ -247,7 +246,6 @@ public class AdminManager {
             }
             component = component.append(plugin.getLocales().getLocale("town_bonus_entry",
                     bonus.name().toLowerCase(), Integer.toString(value))
-                .map(MineDown::toComponent)
                 .map(Component::appendNewline)
                 .orElse(Component.empty()));
         }
@@ -260,7 +258,6 @@ public class AdminManager {
         }
 
         plugin.getLocales().getLocale("town_bonus_list", town.getName())
-            .map(MineDown::toComponent)
             .ifPresent(user::sendMessage);
         user.sendMessage(component);
     }
@@ -329,11 +326,9 @@ public class AdminManager {
             }
             preferences = user.get().preferences();
             plugin.getLocales().getLocale("advancements_list_title_user", user.get().user().getUsername())
-                .map(MineDown::toComponent)
                 .ifPresent(executor::sendMessage);
         } else {
             plugin.getLocales().getLocale("advancements_list_title")
-                .map(MineDown::toComponent)
                 .ifPresent(executor::sendMessage);
         }
 

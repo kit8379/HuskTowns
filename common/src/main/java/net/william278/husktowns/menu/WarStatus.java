@@ -19,7 +19,6 @@
 
 package net.william278.husktowns.menu;
 
-import de.themoep.minedown.adventure.MineDown;
 import net.kyori.adventure.text.Component;
 import net.william278.husktowns.HuskTowns;
 import net.william278.husktowns.town.Town;
@@ -68,7 +67,7 @@ public class WarStatus {
     private Component getTitle() {
         return plugin.getLocales().getLocale("war_status_title",
                 war.getAttacking(plugin).getName(), war.getDefending(plugin).getName())
-            .map(MineDown::toComponent).orElse(Component.empty());
+            .orElse(Component.empty());
     }
 
     @NotNull
@@ -104,21 +103,21 @@ public class WarStatus {
         }
         return plugin.getLocales().getLocale("war_status_bar_block",
                 town.getColorRgb(), town.getName(), String.join("\n", usernames))
-            .map(MineDown::toComponent).orElse(Component.empty());
+            .orElse(Component.empty());
     }
 
     @NotNull
     private Component getWager() {
         return plugin.getLocales().getLocale("war_status_wager", plugin.getEconomyHook()
             .map(hook -> hook.formatMoney(war.getWager())).orElse(war.getWager().toString())
-        ).map(MineDown::toComponent).orElse(Component.empty());
+        ).orElse(Component.empty());
     }
 
     @NotNull
     private Component getStartTime() {
         return plugin.getLocales().getLocale("war_status_start_time",
             war.getStartTime().format(DateTimeFormatter.ofPattern("dd MMM, yyyy, HH:mm:ss"))
-        ).map(MineDown::toComponent).orElse(Component.empty());
+        ).orElse(Component.empty());
     }
 
     @NotNull
@@ -129,7 +128,7 @@ public class WarStatus {
             new DecimalFormat("0.0").format(war.getDefenderSpawn().getZ()),
             war.getDefenderSpawn().getWorld().getName() +
                 (plugin.getSettings().getCrossServer().isEnabled() ? "/" + war.getHostServer() : "")
-        ).map(MineDown::toComponent).orElse(Component.empty());
+        ).orElse(Component.empty());
     }
 
     public void show() {

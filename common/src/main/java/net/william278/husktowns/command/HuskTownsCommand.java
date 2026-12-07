@@ -19,7 +19,6 @@
 
 package net.william278.husktowns.command;
 
-import de.themoep.minedown.adventure.MineDown;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.JoinConfiguration;
 import net.kyori.adventure.text.event.ClickEvent;
@@ -202,29 +201,29 @@ public final class HuskTownsCommand extends Command {
 
             final Optional<String> subCommand = parseStringArg(args, 1);
             if (subCommand.isEmpty()) {
-                executor.sendMessage(new MineDown("""
-                        [[%1% Migrator] To start data migration, ensure your source database is online or the existing\s
+                executor.sendMessage(plugin.getLocales().format("""
+                        <#00fb9a>[%1% Migrator] To start data migration, ensure your source database is online or the existing\s
                         SQLite database file is present in /plugins/HuskTowns/ and that the below parameters are correct.\s
-                        Then, run](#00fb9a) [/husktowns migrate %2% start](#00fb9a italic run_command=/husktowns:husktowns migrate %2% start) [to start.](#00fb9a)"""
+                        Then, run</#00fb9a> <italic><#00fb9a><click:run_command:'/husktowns:husktowns migrate %2% start'>/husktowns migrate %2% start</click></#00fb9a></italic> <#00fb9a>to start.</#00fb9a>"""
                         .replaceAll("%1%", migrator.get().getName())
                         .replaceAll("%2%", migrator.get().getName().toLowerCase())));
 
-                migrator.get().getParameters().forEach((key, value) -> executor.sendMessage(new MineDown("""
-                        [- %1%: %2%](#00fb9a run_command=/husktowns:husktowns migrate %3% set %1% )"""
+                migrator.get().getParameters().forEach((key, value) -> executor.sendMessage(plugin.getLocales().format("""
+                        <#00fb9a><click:run_command:'/husktowns:husktowns migrate %3% set %1% '>- %1%: %2%</click></#00fb9a>"""
                         .replaceAll("%1%", key.toLowerCase())
                         .replaceAll("%2%", value)
                         .replaceAll("%3%", migrator.get().getName().toLowerCase()))));
 
-                executor.sendMessage(new MineDown("[[Caution]](#ffff00) [Before migration, please make sure you have " +
+                executor.sendMessage(plugin.getLocales().format("<#ffff00>[Caution]</#ffff00> <#ffff00>Before migration, please make sure you have " +
                         "configured your town Roles and Level rules to match your existing " +
-                        migrator.get().getName().toLowerCase() + " setup!](#ffff00)"));
+                        migrator.get().getName().toLowerCase() + " setup!</#ffff00>"));
                 if (plugin.getSettings().getCrossServer().isEnabled()) {
-                    executor.sendMessage(new MineDown("[[Caution]](#ffff00) [Make sure all your servers are online and running " +
+                    executor.sendMessage(plugin.getLocales().format("<#ffff00>[Caution]</#ffff00> <#ffff00>Make sure all your servers are online and running " +
                             "HuskTowns v" + plugin.getPluginVersion() + " to make sure that claim world data " +
-                            "has been pre-prepared on your database for each world/server.](#ffff00)"));
+                            "has been pre-prepared on your database for each world/server.</#ffff00>"));
                 }
-                executor.sendMessage(new MineDown("[[Warning]](#ff0000) [If you proceed with migration, any existing town data " +
-                        "will be deleted](#ff0000)"));
+                executor.sendMessage(plugin.getLocales().format("<#ff0000>[Warning]</#ff0000> <#ff0000>If you proceed with migration, any existing town data " +
+                        "will be deleted</#ff0000>"));
                 return;
             }
 
@@ -239,7 +238,7 @@ public final class HuskTownsCommand extends Command {
                         return;
                     }
                     migrator.get().setParameter(parameter.get(), value.get());
-                    executor.sendMessage(new MineDown("[[%1% Migrator] Set parameter %2% to %3%.](#00fb9a)"
+                    executor.sendMessage(plugin.getLocales().format("<#00fb9a>[%1% Migrator] Set parameter %2% to %3%.</#00fb9a>"
                             .replaceAll("%1%", migrator.get().getName())
                             .replaceAll("%2%", parameter.get().toLowerCase())
                             .replaceAll("%3%", value.get())));

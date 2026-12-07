@@ -19,7 +19,6 @@
 
 package net.william278.husktowns.manager;
 
-import de.themoep.minedown.adventure.MineDown;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextColor;
 import net.william278.husktowns.HuskTowns;
@@ -40,8 +39,8 @@ import net.william278.husktowns.user.CommandUser;
 import net.william278.husktowns.user.OnlineUser;
 import net.william278.husktowns.user.SavedUser;
 import net.william278.husktowns.user.User;
+import net.william278.husktowns.util.PaginatedList;
 import net.william278.husktowns.util.Validator;
-import net.william278.paginedown.PaginatedList;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -141,7 +140,7 @@ public class TownsManager {
         plugin.fireEvent(plugin.getTownDisbandEvent(user, town), (event -> {
             plugin.getManager().sendTownMessage(town, plugin.getLocales()
                     .getLocale("town_deleted_notification", town.getName())
-                    .map(MineDown::toComponent).orElse(Component.empty()));
+                    .orElse(Component.empty()));
 
             deleteTownData(user, town);
             plugin.getLocales().getLocale("town_deleted", town.getName())
@@ -304,7 +303,7 @@ public class TownsManager {
                     plugin.clearInvites(user.getUuid());
                 }), (town -> {
                     plugin.getLocales().getLocale("user_joined_town",
-                                    user.getUsername(), town.getName()).map(MineDown::toComponent)
+                                    user.getUsername(), town.getName())
                             .ifPresent(message -> plugin.getManager().sendTownMessage(town, message));
 
                     plugin.getMessageBroker().ifPresent(broker -> Message.builder()
@@ -336,7 +335,7 @@ public class TownsManager {
                     }), (town -> {
                         // Broadcast the departure to local town members
                         plugin.getLocales().getLocale("user_left_town",
-                                        user.getUsername(), town.getName()).map(MineDown::toComponent)
+                                        user.getUsername(), town.getName())
                                 .ifPresent(message -> plugin.getManager().sendTownMessage(town, message));
                         plugin.editUserPreferences(user, (preferences -> {
                             preferences.setTownChatTalking(false);
@@ -520,7 +519,6 @@ public class TownsManager {
             town.setName(newName);
             plugin.getMapHook().ifPresent(map -> map.reloadClaimMarkers(town));
             plugin.getLocales().getLocale("town_renamed", town.getName())
-                    .map(MineDown::toComponent)
                     .ifPresent(message -> plugin.getManager().sendTownMessage(town, message));
             return true;
         }));
@@ -834,7 +832,6 @@ public class TownsManager {
             final Town town = member.town();
             plugin.getLocales().getLocale("town_levelled_up", town.getName(),
                             Integer.toString(town.getLevel()))
-                    .map(MineDown::toComponent)
                     .ifPresent(message -> plugin.getManager().sendTownMessage(town, message));
             plugin.getMessageBroker().ifPresent(broker -> Message.builder()
                     .type(Message.Type.TOWN_LEVEL_UP)
@@ -894,7 +891,7 @@ public class TownsManager {
                                             Locales.escapeText(relation.getBio().orElse("")))
                                     .orElse(relation.getName()))
                             .collect(Collectors.joining(", "))
-            ).map(l -> new MineDown(l).toComponent()).ifPresent(user::sendMessage);
+            ).map(plugin.getLocales()::format).ifPresent(user::sendMessage);
         }
     }
 
@@ -925,7 +922,7 @@ public class TownsManager {
                     },
                     town.getName(),
                     other.getName()
-            ).ifPresent(locale -> plugin.getManager().sendTownMessage(town, locale.toComponent()));
+            ).ifPresent(locale -> plugin.getManager().sendTownMessage(town, locale));
             return true;
         }));
     }
@@ -968,7 +965,6 @@ public class TownsManager {
         }), (member -> {
             final Town town = member.town();
             plugin.getLocales().getLocale("town_transferred", town.getName(), memberName)
-                    .map(MineDown::toComponent)
                     .ifPresent(message -> plugin.getManager().sendTownMessage(town, message));
             plugin.getMessageBroker().ifPresent(broker -> Message.builder()
                     .type(Message.Type.TOWN_TRANSFERRED)
@@ -1092,7 +1088,6 @@ public class TownsManager {
         plugin.getLocales().getLocale("town_chat_message_format",
                         town.getName(), town.getColorRgb(), member.user().getUsername(),
                         member.role().getName(), text)
-                .map(MineDown::toComponent)
                 .ifPresent(locale -> plugin.getManager().sendTownMessage(town, locale));
         plugin.getManager().admin().sendLocalSpyMessage(town, member, text);
     }

@@ -19,7 +19,6 @@
 
 package net.william278.husktowns.network;
 
-import de.themoep.minedown.adventure.MineDown;
 import net.kyori.adventure.text.Component;
 import net.william278.husktowns.HuskTowns;
 import net.william278.husktowns.config.Settings;
@@ -63,7 +62,7 @@ public interface MessageHandler {
                 .ifPresent(town -> getPlugin().runAsync(() -> {
                     getPlugin().getManager().sendTownMessage(town, getPlugin().getLocales()
                             .getLocale("town_deleted_notification", town.getName())
-                            .map(MineDown::toComponent).orElse(Component.empty()));
+                            .orElse(Component.empty()));
                     getPlugin().getMapHook().ifPresent(mapHook -> mapHook.removeClaimMarkers(town));
                     getPlugin().removeTown(town);
                     getPlugin().getClaimWorlds().values().forEach(world -> {
@@ -80,7 +79,7 @@ public interface MessageHandler {
                 .ifPresent(town -> getPlugin().runAsync(() -> {
                     getPlugin().getManager().sendTownMessage(town, getPlugin().getLocales()
                             .getLocale("deleted_all_claims_notification", town.getName())
-                            .map(MineDown::toComponent).orElse(Component.empty()));
+                            .orElse(Component.empty()));
                     getPlugin().getMapHook().ifPresent(mapHook -> mapHook.removeClaimMarkers(town));
                     getPlugin().getClaimWorlds().values().forEach(world -> world.removeTownClaims(town.getId()));
                 }));
@@ -124,8 +123,7 @@ public interface MessageHandler {
             return;
         }
         getPlugin().getLocales().getLocale("user_joined_town", message.getSender(),
-                        townMember.town().getName()).map(MineDown::toComponent)
-                .ifPresent(locale -> getPlugin().getManager().sendTownMessage(townMember.town(), locale));
+                        townMember.town().getName())                .ifPresent(locale -> getPlugin().getManager().sendTownMessage(townMember.town(), locale));
     }
 
     default void handleTownChatMessage(@NotNull Message message) {
@@ -139,13 +137,13 @@ public interface MessageHandler {
                 .filter(town -> town.getId() == id).findFirst()).ifPresent(town -> {
             final Component locale = switch (message.getType()) {
                 case TOWN_LEVEL_UP -> getPlugin().getLocales().getLocale("town_levelled_up",
-                        Integer.toString(town.getLevel())).map(MineDown::toComponent).orElse(Component.empty());
+                        Integer.toString(town.getLevel())).orElse(Component.empty());
                 case TOWN_RENAMED -> getPlugin().getLocales().getLocale("town_renamed",
-                        town.getName()).map(MineDown::toComponent).orElse(Component.empty());
+                        town.getName()).orElse(Component.empty());
                 case TOWN_TRANSFERRED -> getPlugin().getLocales().getLocale("town_transferred",
                                 town.getName(), getPlugin().getDatabase().getUser(town.getMayor())
                                         .map(SavedUser::user).map(User::getUsername).orElse("?"))
-                        .map(MineDown::toComponent).orElse(Component.empty());
+                        .orElse(Component.empty());
                 default -> Component.empty();
             };
             getPlugin().getManager().sendTownMessage(town, locale);
@@ -193,13 +191,13 @@ public interface MessageHandler {
                                     getPlugin().formatMoney(declaration.wager()),
                                     Long.toString(settings.getDeclarationExpiry()))
                             .ifPresent(t -> {
-                                getPlugin().getManager().sendTownMessage(town.get(), t.toComponent());
-                                getPlugin().getManager().sendTownMessage(defending.get(), t.toComponent());
+                                getPlugin().getManager().sendTownMessage(town.get(), t);
+                                getPlugin().getManager().sendTownMessage(defending.get(), t);
                             });
 
                     // Send options to the defending town.
                     getPlugin().getLocales().getLocale("war_declaration_options", town.get().getName())
-                            .ifPresent(l -> getPlugin().getManager().sendTownMessage(defending.get(), l.toComponent()));
+                            .ifPresent(l -> getPlugin().getManager().sendTownMessage(defending.get(), l));
                 }));
     }
 
@@ -231,8 +229,8 @@ public interface MessageHandler {
                                     attacking.get().getName(), defending.get().getName(),
                                     Long.toString(settings.getWarZoneRadius()))
                             .ifPresent(l -> {
-                                getPlugin().getManager().sendTownMessage(attacking.get(), l.toComponent());
-                                getPlugin().getManager().sendTownMessage(defending.get(), l.toComponent());
+                                getPlugin().getManager().sendTownMessage(attacking.get(), l);
+                                getPlugin().getManager().sendTownMessage(defending.get(), l);
                             });
                 }));
     }

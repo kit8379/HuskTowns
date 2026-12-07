@@ -19,12 +19,12 @@
 
 package net.william278.husktowns.command;
 
-import de.themoep.minedown.adventure.MineDown;
+import net.kyori.adventure.text.Component;
 import net.william278.husktowns.HuskTowns;
 import net.william278.husktowns.config.Locales;
 import net.william278.husktowns.user.CommandUser;
 import net.william278.husktowns.user.OnlineUser;
-import net.william278.paginedown.PaginatedList;
+import net.william278.husktowns.util.PaginatedList;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -128,7 +128,7 @@ public abstract class Command extends Node implements TabProvider {
     }
 
     @NotNull
-    protected MineDown getChildCommandList(@NotNull CommandUser user, final int page) {
+    protected Component getChildCommandList(@NotNull CommandUser user, final int page) {
         final Locales locales = plugin.getLocales();
         return PaginatedList.of(getChildren().stream()
                     .filter(child -> child.canPerform(user))

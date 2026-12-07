@@ -20,7 +20,6 @@
 package net.william278.husktowns.command;
 
 import com.google.common.collect.Lists;
-import de.themoep.minedown.adventure.MineDown;
 import net.kyori.adventure.text.Component;
 import net.william278.husktowns.HuskTowns;
 import net.william278.husktowns.claim.*;
@@ -38,7 +37,7 @@ import net.william278.husktowns.town.Town;
 import net.william278.husktowns.user.CommandUser;
 import net.william278.husktowns.user.OnlineUser;
 import net.william278.husktowns.user.User;
-import net.william278.paginedown.PaginatedList;
+import net.william278.husktowns.util.PaginatedList;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.Unmodifiable;
@@ -230,7 +229,7 @@ public final class TownCommand extends Command {
 
                     Component component = plugin.getLocales().getLocale("town_census_title", town.getName(),
                             Integer.toString(town.getMembers().size()), Integer.toString(town.getMaxMembers(plugin)))
-                        .map(MineDown::toComponent).orElse(Component.empty());
+                        .orElse(Component.empty());
                     for (Map.Entry<Role, List<User>> users : members.entrySet()) {
                         component = component.appendNewline()
                             .append(plugin.getLocales().getRawLocale("town_census_line",
@@ -244,7 +243,7 @@ public final class TownCommand extends Command {
                                         ).orElse(Locales.escapeText(user.getUsername())))
                                         .collect(Collectors.joining(", "))
                                 )
-                                .map(l -> new MineDown(l).toComponent()).orElse(Component.empty()));
+                                .map(plugin.getLocales()::format).orElse(Component.empty()));
                     }
                     executor.sendMessage(component);
                 });

@@ -19,7 +19,6 @@
 
 package net.william278.husktowns.map;
 
-import de.themoep.minedown.adventure.MineDown;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.ClickEvent;
 import net.kyori.adventure.text.format.TextColor;
@@ -69,24 +68,24 @@ public class MapSquare {
     @NotNull
     private Component getSquareTooltip() {
         Component component = getSquareHeaderLocale()
-            .map(MineDown::toComponent).orElse(Component.empty());
+            .orElse(Component.empty());
         if (!isWilderness() && (claim.claim().getType() != Claim.Type.CLAIM || claim.isAdminClaim(plugin))) {
             component = component.appendNewline().append(getSquareTypeLocale()
-                .map(MineDown::toComponent).orElse(Component.empty()));
+                .orElse(Component.empty()));
         }
         component = component.appendNewline()
             .append(plugin.getLocales().getLocale("claim_map_square_coordinates",
                     Integer.toString(chunk.getX()), Integer.toString(chunk.getZ()))
-                .map(MineDown::toComponent).orElse(Component.empty()));
+                .orElse(Component.empty()));
         if (isCurrentPosition) {
             component = component.appendNewline()
                 .append(plugin.getLocales().getLocale("claim_map_square_currently_here")
-                    .map(MineDown::toComponent).orElse(Component.empty()));
+                    .orElse(Component.empty()));
         }
         return component;
     }
 
-    private Optional<MineDown> getSquareTypeLocale() {
+    private Optional<Component> getSquareTypeLocale() {
         if (claim == null) {
             return Optional.empty();
         }
@@ -102,7 +101,7 @@ public class MapSquare {
         };
     }
 
-    private Optional<MineDown> getSquareHeaderLocale() {
+    private Optional<Component> getSquareHeaderLocale() {
         if (isProtected()) {
             return plugin.getLocales().getLocale("claim_map_square_unclaimable");
         }

@@ -195,7 +195,7 @@ public class BukkitHuskTowns extends JavaPlugin implements HuskTowns, BukkitTask
     public void onEnable() {
         // Initialize PaperLib and Adventure
         this.paperLib = new MorePaperLib(this);
-        this.audiences = BukkitAudiences.create(this);
+        this.createAudiences();
         this.toilet = BukkitToilet.create(getDumpOptions());
 
         // Load advancements
@@ -234,6 +234,14 @@ public class BukkitHuskTowns extends JavaPlugin implements HuskTowns, BukkitTask
         initializeMetrics();
         log(Level.INFO, "Enabled HuskTowns v" + getPluginVersion());
         checkForUpdates();
+    }
+
+    /**
+     * Create the Adventure audience provider used on Spigot.
+     * Paper overrides this as a no-op and uses the server's native Adventure instead.
+     */
+    protected void createAudiences() {
+        this.audiences = BukkitAudiences.create(this);
     }
 
     @Override

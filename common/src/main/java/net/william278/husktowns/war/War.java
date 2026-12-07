@@ -21,7 +21,6 @@ package net.william278.husktowns.war;
 
 import com.google.gson.annotations.Expose;
 import com.google.gson.annotations.SerializedName;
-import de.themoep.minedown.adventure.MineDown;
 import net.kyori.adventure.audience.Audience;
 import net.kyori.adventure.bossbar.BossBar;
 import net.kyori.adventure.text.Component;
@@ -145,13 +144,13 @@ public class War {
             switch (end) {
                 case ATTACKER_WIN -> plugin.getLocales().getLocale("war_over_winner",
                         attackers.getName(), defenders.getName())
-                    .ifPresent(message -> this.sendWarAnnouncement(plugin, message.toComponent(), false));
+                    .ifPresent(message -> this.sendWarAnnouncement(plugin, message, false));
                 case DEFENDER_WIN -> plugin.getLocales().getLocale("war_over_winner",
                         defenders.getName(), attackers.getName())
-                    .ifPresent(message -> this.sendWarAnnouncement(plugin, message.toComponent(), false));
+                    .ifPresent(message -> this.sendWarAnnouncement(plugin, message, false));
                 case TIME_OUT -> plugin.getLocales().getLocale("war_over_stalemate",
                         attackers.getName(), defenders.getName())
-                    .ifPresent(message -> this.sendWarAnnouncement(plugin, message.toComponent(), false));
+                    .ifPresent(message -> this.sendWarAnnouncement(plugin, message, false));
             }
             this.end(plugin, end);
         });
@@ -232,12 +231,12 @@ public class War {
             final Town attacking = getAttacking(plugin);
             plugin.getLocales().getLocale(!fled ? "war_user_died" : "war_user_fled",
                     player.getUsername(), attacking.getName(), attacking.getColorRgb())
-                .ifPresent(message -> this.sendWarAnnouncement(plugin, message.toComponent(), false));
+                .ifPresent(message -> this.sendWarAnnouncement(plugin, message, false));
         } else if (this.aliveDefenders.remove(player.getUuid())) {
             final Town defending = getDefending(plugin);
             plugin.getLocales().getLocale(!fled ? "war_user_died" : "war_user_fled",
                     player.getUsername(), defending.getName(), defending.getColorRgb())
-                .ifPresent(message -> this.sendWarAnnouncement(plugin, message.toComponent(), false));
+                .ifPresent(message -> this.sendWarAnnouncement(plugin, message, false));
         }
         this.updateBossBars(plugin);
         this.checkVictoryCondition(plugin);
@@ -281,7 +280,7 @@ public class War {
         return plugin.getLocales().getLocale("war_boss_bar_title",
             opponents.getName(), Integer.toString(aliveOpponents),
             Integer.toString(opponents.getMembers().keySet().size())
-        ).map(MineDown::toComponent).orElse(Component.empty());
+        ).orElse(Component.empty());
     }
 
     @NotNull

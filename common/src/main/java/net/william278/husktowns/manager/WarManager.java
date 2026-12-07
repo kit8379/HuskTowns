@@ -139,13 +139,13 @@ public class WarManager {
                     member.town().getName(), defendingTown.getName(), plugin.formatMoney(declaration.wager()),
                     Long.toString(settings.getDeclarationExpiry()))
                 .ifPresent(t -> {
-                    plugin.getManager().sendTownMessage(member.town(), t.toComponent());
-                    plugin.getManager().sendTownMessage(defendingTown, t.toComponent());
+                    plugin.getManager().sendTownMessage(member.town(), t);
+                    plugin.getManager().sendTownMessage(defendingTown, t);
                 });
 
             // Send options to the defending town.
             plugin.getLocales().getLocale("war_declaration_options", member.town().getName())
-                .ifPresent(l -> plugin.getManager().sendTownMessage(defendingTown, l.toComponent()));
+                .ifPresent(l -> plugin.getManager().sendTownMessage(defendingTown, l));
 
             // Log that a declaration has been sent
             member.town().getLog().log(Action.of(sender, Action.Type.DECLARED_WAR,
@@ -212,8 +212,8 @@ public class WarManager {
                     defendingTown.getName(), attackingTown.getName(),
                     Long.toString(settings.getWarZoneRadius()))
                 .ifPresent(l -> {
-                    plugin.getManager().sendTownMessage(attackingTown, l.toComponent());
-                    plugin.getManager().sendTownMessage(defendingTown, l.toComponent());
+                    plugin.getManager().sendTownMessage(attackingTown, l);
+                    plugin.getManager().sendTownMessage(defendingTown, l);
                 });
             getPendingDeclarations().remove(declaration);
             return true;
@@ -310,7 +310,7 @@ public class WarManager {
             boolean areAttackers = war.getAttacking() == member.town().getId();
             war.end(plugin, areAttackers ? War.EndState.DEFENDER_WIN : War.EndState.ATTACKER_WIN);
             plugin.getLocales().getLocale("war_surrendered", member.user().getUsername())
-                .ifPresent(l -> plugin.getManager().sendTownMessage(member.town(), l.toComponent()));
+                .ifPresent(l -> plugin.getManager().sendTownMessage(member.town(), l));
         }));
     }
 

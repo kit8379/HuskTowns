@@ -19,7 +19,6 @@
 
 package net.william278.husktowns.user;
 
-import de.themoep.minedown.adventure.MineDown;
 import net.kyori.adventure.audience.Audience;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.sound.Sound;
@@ -62,10 +61,6 @@ public abstract class OnlineUser extends User implements CommandUser, OperationU
         getAudience().sendActionBar(component);
     }
 
-    public final void sendActionBar(@NotNull MineDown mineDown) {
-        this.sendActionBar(mineDown.toComponent());
-    }
-
     public final void sendTitle(@NotNull Component title, @NotNull Component subtitle) {
         getAudience().showTitle(Title.title(title, subtitle));
     }
@@ -77,10 +72,6 @@ public abstract class OnlineUser extends User implements CommandUser, OperationU
             case TITLE -> this.sendTitle(message, Component.empty());
             case SUBTITLE -> this.sendTitle(Component.empty(), message);
         }
-    }
-
-    public final void sendMessage(@NotNull Locales.Slot slot, @NotNull MineDown mineDown) {
-        this.sendMessage(slot, mineDown.toComponent());
     }
 
     public final void playSound(@Subst("minecraft:block.note_block.banjo") @NotNull String sound) {

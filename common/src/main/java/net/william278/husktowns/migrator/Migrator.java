@@ -19,7 +19,6 @@
 
 package net.william278.husktowns.migrator;
 
-import de.themoep.minedown.adventure.MineDown;
 import net.william278.husktowns.HuskTowns;
 import net.william278.husktowns.user.CommandUser;
 import org.jetbrains.annotations.NotNull;
@@ -46,15 +45,15 @@ public abstract class Migrator {
         startTime = OffsetDateTime.now();
         plugin.runAsync(() -> {
             plugin.setLoaded(false);
-            executor.sendMessage(new MineDown("[[%1% Migrator] Data migration has started](#00fb9a)"
+            executor.sendMessage(plugin.getLocales().format("<#00fb9a>[%1% Migrator] Data migration has started</#00fb9a>"
                 .replaceAll("%1%", getName())));
             try {
                 onStart();
-                executor.sendMessage(new MineDown("[[%1% Migrator] Finished data migration in %2%. A server restart is recommended.](#00fb9a)"
+                executor.sendMessage(plugin.getLocales().format("<#00fb9a>[%1% Migrator] Finished data migration in %2%. A server restart is recommended.</#00fb9a>"
                     .replaceAll("%1%", getName())
                     .replaceAll("%2%", getDuration())));
             } catch (Exception e) {
-                executor.sendMessage(new MineDown("[[%1% Migrator] Migration failed after %2% due to an exception (%3%)](#ff3300)"
+                executor.sendMessage(plugin.getLocales().format("<#ff3300>[%1% Migrator] Migration failed after %2% due to an exception (%3%)</#ff3300>"
                     .replaceAll("%1%", getName())
                     .replaceAll("%2%", getDuration())
                     .replaceAll("%3%", e.getMessage())));

@@ -19,7 +19,6 @@
 
 package net.william278.husktowns.api;
 
-import de.themoep.minedown.adventure.MineDown;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import net.kyori.adventure.text.Component;
@@ -919,7 +918,7 @@ public class HuskTownsAPI {
      * @since 2.0
      */
     public Optional<Component> getLocale(@NotNull String localeId, @NotNull String... replacements) {
-        return plugin.getLocales().getLocale(localeId, replacements).map(MineDown::toComponent);
+        return plugin.getLocales().getLocale(localeId, replacements);
     }
 
     /**

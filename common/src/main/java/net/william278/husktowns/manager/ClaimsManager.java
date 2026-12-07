@@ -21,7 +21,6 @@ package net.william278.husktowns.manager;
 
 import com.google.common.collect.Maps;
 import com.google.common.collect.Queues;
-import de.themoep.minedown.adventure.MineDown;
 import net.kyori.adventure.text.Component;
 import net.william278.husktowns.HuskTowns;
 import net.william278.husktowns.audit.Action;
@@ -281,7 +280,7 @@ public class ClaimsManager {
                 // Send notification
                 plugin.getManager().sendTownMessage(town, plugin.getLocales()
                     .getLocale("deleted_all_claims_notification", town.getName())
-                    .map(MineDown::toComponent).orElse(Component.empty()));
+                    .orElse(Component.empty()));
             } catch (IllegalStateException e) {
                 plugin.log(Level.SEVERE, "Failed to delete all claims for town " + town.getName(), e);
             }

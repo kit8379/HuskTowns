@@ -31,6 +31,11 @@ import java.util.UUID;
 public class PaperHuskTowns extends BukkitHuskTowns {
 
     @Override
+    protected void createAudiences() {
+        // Paper provides Adventure natively; do not create adventure-platform-bukkit audiences.
+    }
+
+    @Override
     @NotNull
     public Audience getAudience(@NotNull UUID user) {
         final Player player = getServer().getPlayer(user);

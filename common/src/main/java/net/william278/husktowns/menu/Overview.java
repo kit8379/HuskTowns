@@ -19,7 +19,6 @@
 
 package net.william278.husktowns.menu;
 
-import de.themoep.minedown.adventure.MineDown;
 import net.kyori.adventure.text.Component;
 import net.william278.husktowns.HuskTowns;
 import net.william278.husktowns.town.Privilege;
@@ -72,7 +71,7 @@ public class Overview {
     private Component getTitle() {
         return plugin.getLocales().getLocale("town_overview_title",
                 town.getName(), Integer.toString(town.getId()))
-            .map(mineDown -> mineDown.toComponent().appendNewline())
+            .map(Component::appendNewline)
             .orElse(Component.empty());
     }
 
@@ -83,7 +82,7 @@ public class Overview {
                 town.getFoundedTime().format(DateTimeFormatter.ofPattern("dd MMM, yyyy, HH:mm:ss")),
                 plugin.getDatabase().getUser(town.getMayor())
                     .map(SavedUser::user).map(User::getUsername).orElse("?"))
-            .map(mineDown -> mineDown.toComponent().appendNewline())
+            .map(Component::appendNewline)
             .orElse(Component.empty());
     }
 
@@ -91,7 +90,7 @@ public class Overview {
     private Component getBio() {
         return town.getBio().map(bio -> plugin.getLocales().getLocale("town_overview_bio",
                 plugin.getLocales().truncateText(bio, 45), bio)
-            .map(mineDown -> mineDown.toComponent().appendNewline())
+            .map(Component::appendNewline)
             .orElse(Component.empty())).orElse(Component.empty());
     }
 
@@ -101,7 +100,7 @@ public class Overview {
                 war.getDefending() == town.getId()
                     ? war.getAttacking(plugin).getName() : war.getDefending(plugin).getName()
             )
-            .map(mineDown -> mineDown.toComponent().appendNewline())
+            .map(Component::appendNewline)
             .orElse(Component.empty())).orElse(Component.empty());
     }
 
@@ -120,7 +119,7 @@ public class Overview {
                 town.getLevel() >= plugin.getLevels().getMaxLevel()
                     ? plugin.getLocales().getNotApplicable()
                     : plugin.formatMoney(plugin.getLevels().getLevelUpCost(town.getLevel())))
-            .map(mineDown -> mineDown.toComponent().appendNewline())
+            .map(Component::appendNewline)
             .orElse(Component.empty());
     }
 
@@ -136,11 +135,11 @@ public class Overview {
                 spawn.getPosition().getWorld().getName(),
                 new DecimalFormat("0.00").format(spawn.getPosition().getPitch()),
                 new DecimalFormat("0.00").format(spawn.getPosition().getYaw()))
-            .map(mineDown -> mineDown.toComponent()
+            .map(locale -> locale
                 .append(spawn.isPublic() ? plugin.getLocales().getLocale("town_overview_spawn_public")
-                    .map(MineDown::toComponent).orElse(Component.empty())
+                    .orElse(Component.empty())
                     : plugin.getLocales().getLocale("town_overview_spawn_private")
-                    .map(MineDown::toComponent).orElse(Component.empty()))
+                    .orElse(Component.empty()))
                 .appendNewline())
             .orElse(Component.empty())).orElse(Component.empty());
     }
@@ -155,15 +154,15 @@ public class Overview {
     @NotNull
     private Component getViewButtons() {
         return plugin.getLocales().getLocale("town_button_group_view")
-            .map(mineDown -> mineDown.toComponent().append(Component.space())).orElse(Component.empty())
+            .map(locale -> locale.append(Component.space())).orElse(Component.empty())
             .append(plugin.getLocales().getLocale("town_button_members", town.getName())
-                .map(m -> m.toComponent().append(Component.space())).orElse(Component.empty()))
+                .map(m -> m.append(Component.space())).orElse(Component.empty()))
             .append(plugin.getLocales().getLocale("town_button_claims",
                     town.getName(), town.getColorRgb())
-                .map(m -> m.toComponent().append(Component.space())).orElse(Component.empty())
+                .map(m -> m.append(Component.space())).orElse(Component.empty())
                 .append(plugin.getSettings().getTowns().getRelations().isEnabled()
                     ? plugin.getLocales().getLocale("town_button_relations", town.getName())
-                    .map(MineDown::toComponent).orElse(Component.empty())
+                    .orElse(Component.empty())
                     : Component.empty())
                 .appendNewline());
     }
@@ -175,22 +174,21 @@ public class Overview {
             return Component.empty();
         }
         return plugin.getLocales().getLocale("town_button_group_edit")
-            .map(mineDown -> mineDown.toComponent().append(Component.space())).orElse(Component.empty())
+            .map(locale -> locale.append(Component.space())).orElse(Component.empty())
             .append(hasPrivilege(Privilege.SET_BIO) ? plugin.getLocales().getLocale("town_button_bio",
                     town.getName())
-                .map(mineDown -> mineDown.toComponent().append(Component.space()))
+                .map(locale -> locale.append(Component.space()))
                 .orElse(Component.empty()) : Component.empty())
             .append(hasPrivilege(Privilege.SET_GREETING) ? plugin.getLocales().getLocale("town_button_greeting",
                     town.getName())
-                .map(mineDown -> mineDown.toComponent().append(Component.space()))
+                .map(locale -> locale.append(Component.space()))
                 .orElse(Component.empty()) : Component.empty())
             .append(hasPrivilege(Privilege.SET_FAREWELL) ? plugin.getLocales().getLocale("town_button_farewell",
                     town.getName())
-                .map(mineDown -> mineDown.toComponent().append(Component.space()))
+                .map(locale -> locale.append(Component.space()))
                 .orElse(Component.empty()) : Component.empty())
             .append(hasPrivilege(Privilege.SET_RULES) ? plugin.getLocales().getLocale("town_button_rules",
                     town.getName())
-                .map(MineDown::toComponent)
                 .orElse(Component.empty()) : Component.empty())
             .appendNewline();
     }
@@ -205,16 +203,16 @@ public class Overview {
             return Component.empty();
         }
         return plugin.getLocales().getLocale("town_button_group_spawn")
-            .map(mineDown -> mineDown.toComponent().append(Component.space()))
+            .map(locale -> locale.append(Component.space()))
             .orElse(Component.empty())
             .append((isViewerMember() && hasPrivilege(Privilege.SPAWN) || spawn.isPublic())
                 ? plugin.getLocales().getLocale("town_button_spawn_teleport",
                     town.getName())
-                .map(mineDown -> mineDown.toComponent().append(Component.space()))
+                .map(locale -> locale.append(Component.space()))
                 .orElse(Component.empty()) : Component.empty())
             .append((isViewerMember() && hasPrivilege(Privilege.SPAWN_PRIVACY))
                 ? plugin.getLocales().getLocale("town_button_spawn_make_" + (spawn.isPublic() ? "private" : "public"),
-                town.getName()).map(MineDown::toComponent).orElse(Component.empty()) : Component.empty());
+                town.getName()).orElse(Component.empty()) : Component.empty());
     }
 
     private boolean isViewerMember() {

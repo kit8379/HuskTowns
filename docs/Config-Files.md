@@ -9,7 +9,7 @@ This page contains the configuration structure for HuskTowns.
   - 📄 `rules.yml`: Default town/wilderness claim/flag rules
   - 📄 `server.yml`: (Cross-server setups only) Server ID configuration
   - 📄 [`advancements.json`](Advancements): Town advancements JSON file (see [[Advancements]])
-  - 📄 [`messages-xx-xx.yml`](translations): Plugin locales, formatted in MineDown (see [[Translations]])
+  - 📄 [`messages-xx-xx.yml`](translations): Plugin locales, formatted in MiniMessage (see [[Translations]])
 
 ## Example files
 <details>
