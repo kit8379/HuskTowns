@@ -19,7 +19,6 @@
 
 package net.william278.husktowns.user;
 
-import io.papermc.lib.PaperLib;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.format.TextColor;
 import net.william278.husktowns.BukkitHuskTowns;
@@ -27,6 +26,7 @@ import net.william278.husktowns.HuskTowns;
 import net.william278.husktowns.claim.Chunk;
 import net.william278.husktowns.claim.Position;
 import net.william278.husktowns.claim.World;
+import net.william278.husktowns.util.BukkitPaperCompat;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -118,7 +118,7 @@ public final class BukkitUser extends OnlineUser {
                 : Bukkit.getWorld(position.getWorld().getUuid());
             final Location location = new Location(bukkitWorld,
                 position.getX(), position.getY(), position.getZ(), position.getYaw(), position.getPitch());
-            PaperLib.teleportAsync(player, location);
+            BukkitPaperCompat.teleportAsync(player, location);
         });
     }
 
